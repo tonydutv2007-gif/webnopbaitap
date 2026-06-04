@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSALA</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .bg-tgdd {
+            background: #fed700;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- HEADER -->
+    <header class="bg-tgdd sticky top-0 z-50 shadow-md">
+
+        <div class="max-w-7xl mx-auto px-4 py-3">
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+
+                <!-- LOGO -->
+                <div class="flex items-center gap-2">
+                    <div class="bg-black text-yellow-400 px-3 py-1 rounded font-black">
+                        thegioi
+                    </div>
+
+                    <div class="font-black text-xl">
+                        diđộng
+                    </div>
+                </div>
+
+                <!-- SEARCH -->
+                <div class="relative w-full md:w-[450px]">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Bạn tìm gì hôm nay?"
+                        oninput="filterProducts()"
+                        class="w-full bg-white rounded-lg pl-4 pr-10 py-2 outline-none"
+                    >
+
+                    <i class="fa fa-search absolute right-4 top-3 text-gray-400"></i>
+
+                </div>
+
+                <!-- PHONE -->
+                <div class="font-semibold">
+                    <i class="fa fa-phone"></i>
+                    1800.1060
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN -->
+    <main class="max-w-7xl mx-auto px-4 py-6">
+
+        <!-- BANNER -->
+        <div class="bg-blue-900 text-white text-center p-5 rounded-xl mb-6 font-bold text-lg shadow">
+            🎉 GIẢM GIÁ SIÊU HOT CHO ĐIỆN THOẠI - LAPTOP - iPAD 🎉
+        </div>
+
+        <!-- CATEGORY -->
+        <div class="flex flex-wrap gap-3 mb-6">
+
+            <button
+                onclick="changeCategory('all')"
+                id="btn-all"
+                class="category-btn bg-black text-white px-4 py-2 rounded-lg"
+            >
+                Tất cả
+            </button>
+
+            <button
+                onclick="changeCategory('phone')"
+                id="btn-phone"
+                class="category-btn bg-white px-4 py-2 rounded-lg"
+            >
+                📱 Điện thoại
+            </button>
+
+            <button
+                onclick="changeCategory('laptop')"
+                id="btn-laptop"
+                class="category-btn bg-white px-4 py-2 rounded-lg"
+            >
+                💻 Laptop
+            </button>
+
+            <button
+                onclick="changeCategory('tablet')"
+                id="btn-tablet"
+                class="category-btn bg-white px-4 py-2 rounded-lg"
+            >
+                📲 iPad
+            </button>
+
+        </div>
+
+        <!-- PRODUCTS -->
+        <div
+            id="productGrid"
+            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"
+        >
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 text-center py-6 mt-10">
+        © 2026 - Shop Công Nghệ Nhà Làm ❤️
+    </footer>
+
+    <!-- MODAL -->
+    <div
+        id="orderModal"
+        class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50"
+    >
+
+        <div class="bg-white rounded-xl p-6 w-[95%] max-w-md">
+
+            <div class="flex items-center justify-between mb-4">
+
+                <h2 class="font-bold text-xl">
+                    🛒 Đặt hàng nhanh
+                </h2>
+
+                <button
+                    onclick="closeModal()"
+                    class="text-2xl"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+            <p class="mb-4 text-sm">
+                Bạn đang mua:
+                <span id="modalProductName" class="font-bold text-blue-600"></span>
+            </p>
+
+            <form onsubmit="submitOrder(event)">
+
+                <input
+                    type="text"
+                    required
+                    placeholder="Nhập họ tên"
+                    class="w-full border rounded-lg p-3 mb-3 outline-none"
+                >
+
+                <input
+                    type="tel"
+                    required
+                    placeholder="Nhập số điện thoại"
+                    class="w-full border rounded-lg p-3 mb-4 outline-none"
+                >
+
+                <button
+                    class="w-full bg-tgdd py-3 rounded-lg font-bold hover:bg-yellow-400 transition"
+                >
+                    GỬI ĐƠN HÀNG
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+
+        const products = [
+
+            // ===== PHONE =====
+
+            {
+                id: 1,
+                name: "iPhone 15 Pro Max",
+                price: "29.990.000đ",
+                category: "phone",
+                image: "📱",
+                spec: "256GB • A17 Pro"
+            },
+
+            {
+                id: 2,
+                name: "Samsung Galaxy S24 Ultra",
+                price: "27.490.000đ",
+                category: "phone",
+                image: "📱",
+                spec: "Snapdragon 8 Gen 3"
+            },
+
+            {
+                id: 3,
+                name: "Xiaomi 14",
+                price: "21.990.000đ",
+                category: "phone",
+                image: "📱",
+                spec: "Camera Leica"
+            },
+
+            {
+                id: 4,
+                name: "Oppo Reno11 F",
+                price: "8.490.000đ",
+                category: "phone",
+                image: "📱",
+                spec: "RAM 8GB"
+            },
+
+            {
+                id: 5,
+                name: "Samsung Galaxy A55",
+                price: "9.990.000đ",
+                category: "phone",
+                image: "📱",
+                spec: "AMOLED 120Hz"
+            },
+
+            // ===== LAPTOP =====
+
+            {
+                id: 6,
+                name: "MacBook Air M3",
+                price: "27.990.000đ",
+                category: "laptop",
+                image: "💻",
+                spec: "RAM 8GB • SSD 256GB"
+            },
+
+            {
+                id: 7,
+                name: "Dell Inspiron 15",
+                price: "16.990.000đ",
+                category: "laptop",
+                image: "💻",
+                spec: "Core i5 Gen 13"
+            },
+
+            {
+                id: 8,
+                name: "Asus Vivobook 14",
+                price: "12.290.000đ",
+                category: "laptop",
+                image: "💻",
+                spec: "Core i3 • RAM 8GB"
+            },
+
+            {
+                id: 9,
+                name: "Lenovo IdeaPad Slim 3",
+                price: "14.490.000đ",
+                category: "laptop",
+                image: "💻",
+                spec: "Ryzen 5"
+            },
+
+            {
+                id: 10,
+                name: "MSI Gaming GF63",
+                price: "21.490.000đ",
+                category: "laptop",
+                image: "💻",
+                spec: "RTX 4050"
+            },
+
+            // ===== TABLET =====
+
+            {
+                id: 11,
+                name: "iPad Mini 5",
+                price: "5.200.000đ",
+                category: "tablet",
+                image: "📲",
+                spec: "64GB • 7.9 inch"
+            },
+
+            {
+                id: 12,
+                name: "iPad Pro",
+                price: "7.300.000đ",
+                category: "tablet",
+                image: "📲",
+                spec: "128GB • Liquid Retina"
+            }
+
+        ];
+
+        let currentCategory = "all";
+
+        // RENDER PRODUCTS
+        function renderProducts(data) {
+
+            const grid = document.getElementById("productGrid");
+
+            grid.innerHTML = "";
+
+            if (data.length === 0) {
+
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-10 text-gray-500">
+                        Không tìm thấy sản phẩm
+                    </div>
+                `;
+
+                return;
+            }
+
+            data.forEach(product => {
+
+                grid.innerHTML += `
+
+                    <div class="bg-white rounded-xl shadow hover:shadow-xl transition p-4 flex flex-col justify-between">
+
+                        <div>
+
+                            <div class="bg-gray-100 h-40 rounded-xl flex items-center justify-center text-6xl mb-4">
+                                ${product.image}
+                            </div>
+
+                            <h3 class="font-bold text-gray-800 min-h-[48px]">
+                                ${product.name}
+                            </h3>
+
+                            <p class="text-sm text-gray-500 mt-2">
+                                ${product.spec}
+                            </p>
+
+                        </div>
+
+                        <div class="mt-5">
+
+                            <div class="text-red-600 font-black text-xl mb-3">
+                                ${product.price}
+                            </div>
+
+                            <button
+                                onclick="openModal('${product.name}')"
+                                class="w-full bg-tgdd py-2 rounded-lg font-bold hover:bg-yellow-400 transition"
+                            >
+                                MUA NGAY
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+            });
+        }
+
+        // FILTER
+        function filterProducts() {
+
+            const searchText = document
+                .getElementById("searchInput")
+                .value
+                .toLowerCase();
+
+            const filtered = products.filter(product => {
+
+                const matchCategory =
+                    currentCategory === "all" ||
+                    product.category === currentCategory;
+
+                const matchSearch =
+                    product.name.toLowerCase().includes(searchText);
+
+                return matchCategory && matchSearch;
+            });
+
+            renderProducts(filtered);
+        }
+
+        // CHANGE CATEGORY
+        function changeCategory(category) {
+
+            currentCategory = category;
+
+            document.querySelectorAll(".category-btn")
+                .forEach(btn => {
+
+                    btn.className =
+                        "category-btn bg-white px-4 py-2 rounded-lg";
+                });
+
+            document.getElementById(`btn-${category}`).className =
+                "category-btn bg-black text-white px-4 py-2 rounded-lg";
+
+            filterProducts();
+        }
+
+        // OPEN MODAL
+        function openModal(productName) {
+
+            document.getElementById("modalProductName").innerText =
+                productName;
+
+            const modal =
+                document.getElementById("orderModal");
+
+            modal.classList.remove("hidden");
+
+            modal.classList.add("flex");
+        }
+
+        // CLOSE MODAL
+        function closeModal() {
+
+            const modal =
+                document.getElementById("orderModal");
+
+            modal.classList.remove("flex");
+
+            modal.classList.add("hidden");
+        }
+
+        // SUBMIT ORDER
+        function submitOrder(event) {
+
+            event.preventDefault();
+
+            alert(
+                "🎉 Đặt hàng thành công!\nNhân viên sẽ gọi lại cho bạn trong vài phút."
+            );
+
+            closeModal();
+        }
+
+        // LOAD
+        window.onload = () => {
+
+            renderProducts(products);
+        };
+
+    </script>
+
+</body>
+
+</html>
+```
